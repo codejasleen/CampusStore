@@ -1,6 +1,6 @@
-# CampusStore — Assignment 1
+# CampusStore — Assignment 2
 
-The first milestone is a static campus essentials home screen built with Expo, React Native core components, SafeAreaView, ScrollView, TextInput, Flexbox, and StyleSheet.
+The home screen now has controlled search preview and a reusable, data-driven category grid. It retains the Assignment 1 layout.
 
 ## Run
 
@@ -8,4 +8,4 @@ Run `npm install`, then `npm start`. Open the project in Expo Go or an emulator.
 
 ## Change summary
 
-Added the CampusStore identity, campus location, search placeholder, and Shop by Category introduction. Search and category cards become interactive in Assignment 2.
+Added `Category[]` data, `CategoryCard` with typed callback, six category images, category-specific alerts, a clear button, and a conditional `Searching for:` preview. Search does not filter data yet.

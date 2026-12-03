@@ -1,7 +1,16 @@
-import { SafeAreaView, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useState } from 'react';
+import { Alert, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import { CategoryCard } from './src/components/CategoryCard';
+import { categories, type Category } from './src/data/categories';
 
 export default function App() {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  function openCategory(category: Category) {
+    Alert.alert(category.name, `You selected ${category.name}. Category pages are coming next!`);
+  }
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar style="dark" />
@@ -22,15 +31,28 @@ export default function App() {
         </View>
 
         <Text style={styles.searchLabel}>What are you looking for?</Text>
-        <TextInput
-          accessibilityLabel="Search campus essentials"
-          placeholder="Try notebooks, snacks, bottles..."
-          placeholderTextColor="#8A958E"
-          style={styles.searchInput}
-        />
+        <View style={styles.searchBox}>
+          <TextInput
+            accessibilityLabel="Search campus essentials"
+            placeholder="Try notebooks, snacks, bottles..."
+            placeholderTextColor="#8A958E"
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            style={styles.searchInput}
+          />
+          {searchQuery.length > 0 && (
+            <Pressable accessibilityRole="button" accessibilityLabel="Clear search" onPress={() => setSearchQuery('')} style={styles.clearButton}>
+              <Text style={styles.clearText}>×</Text>
+            </Pressable>
+          )}
+        </View>
+        {searchQuery.trim().length > 0 && <Text style={styles.preview}>Searching for: {searchQuery.trim()}</Text>}
 
         <Text style={styles.sectionTitle}>Shop by Category</Text>
         <Text style={styles.sectionIntro}>From study sessions to dorm life, find your next campus essential.</Text>
+        <View style={styles.grid}>
+          {categories.map((category) => <CategoryCard key={category.id} category={category} onPress={openCategory} />)}
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -51,7 +73,12 @@ const styles = StyleSheet.create({
   heroTitle: { color: '#FFFFFF', fontSize: 29, lineHeight: 35, fontWeight: '800', maxWidth: 260 },
   heroBody: { color: '#D4E5D9', fontSize: 14, lineHeight: 21, marginTop: 11 },
   searchLabel: { color: '#17342D', fontWeight: '700', fontSize: 15, marginBottom: 10 },
-  searchInput: { minHeight: 52, backgroundColor: '#FFFFFF', borderRadius: 14, borderWidth: 1, borderColor: '#E0E7DF', paddingHorizontal: 14, color: '#17342D', fontSize: 14 },
+  searchBox: { minHeight: 52, flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFFFFF', borderRadius: 14, borderWidth: 1, borderColor: '#E0E7DF', paddingHorizontal: 14 },
+  searchInput: { flex: 1, color: '#17342D', fontSize: 14, paddingVertical: 11 },
+  clearButton: { width: 28, height: 28, borderRadius: 14, backgroundColor: '#E9F0EA', alignItems: 'center', justifyContent: 'center' },
+  clearText: { color: '#4A6654', fontSize: 20, lineHeight: 23 },
+  preview: { color: '#2F7651', marginTop: 9, fontSize: 13 },
   sectionTitle: { color: '#17342D', fontSize: 21, fontWeight: '800', marginTop: 30 },
-  sectionIntro: { color: '#6D7E73', fontSize: 13, lineHeight: 19, marginTop: 6 },
+  sectionIntro: { color: '#6D7E73', fontSize: 13, lineHeight: 19, marginTop: 6, marginBottom: 18 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
 });
