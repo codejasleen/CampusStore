@@ -1,6 +1,6 @@
-# CampusStore — Assignment 2
+# CampusStore — Assignment 3
 
-The home screen now has controlled search preview and a reusable, data-driven category grid. It retains the Assignment 1 layout.
+The home screen now opens a dynamic category route through Expo Router. Home and Explore are native tabs inside the root Stack. The search preview and category grid from Assignment 2 remain.
 
 ## Run
 
@@ -8,4 +8,4 @@ Run `npm install`, then `npm start`. Open the project in Expo Go or an emulator.
 
 ## Change summary
 
-Added `Category[]` data, `CategoryCard` with typed callback, six category images, category-specific alerts, a clear button, and a conditional `Searching for:` preview. Search does not filter data yet.
+Replaced category alerts with `router.push`, added `src/app/category/[id].tsx`, and used `useLocalSearchParams`, `find`, and `category?.name ?? 'Category'` for a safe title. Unknown IDs show a helpful fallback. Product data comes next.
